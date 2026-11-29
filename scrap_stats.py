@@ -46,7 +46,7 @@ from predict import interp, real_age_points
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-# Un profil Chrome et un dossier de relevés par compte (comptes.py) : fr = @vocly.app (historique), en = @vocly.en.
+# Un profil Chrome et un dossier de relevés par compte (comptes.py) : fr = compte principal, en = @vocly.en.
 import comptes  # noqa: E402
 # Version partagée : le lanceur fixe aussi le navigateur et le message de connexion.
 NAVIGATEUR = os.environ.get("TIKTOK_STATS_NAVIGATEUR", "chrome") or None  # vide = Chromium de Playwright
@@ -537,7 +537,7 @@ def main():
     g.add_argument("--last", type=int, default=6, help="nombre de derniers posts (défaut 6)")
     g.add_argument("--all", action="store_true", help="tous les posts")
     g.add_argument("--ids", help="IDs séparés par des virgules")
-    ap.add_argument("--account", default="fr", help="fr = @vocly.app, en = @vocly.en (version partagée : fr, c2, c3...)")
+    ap.add_argument("--account", default="fr", help="fr = compte principal, en, es, it, de (version partagée : fr, c2, c3...)")
     ap.add_argument("--no-compte", action="store_true", help="ne pas relever les stats du compte")
     ap.add_argument("--headed", action="store_true", help="Chrome visible")
     ap.add_argument("--out", help="dossier de sortie (défaut stats-out/<date_heure>)")

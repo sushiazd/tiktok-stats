@@ -1,6 +1,7 @@
 """Les comptes TikTok suivis par Stats TikTok : profil Chrome et dossier de relevés de chacun.
 
-Chez le propriétaire (rien de réglé) : les comptes fixes, fr = @vocly.app, en = @vocly.en, es = compte espagnol, it = compte italien, de = compte allemand (3e pote, 29 nov).
+Chez le propriétaire (rien de réglé) : les comptes fixes fr, en, es, it, de.
+Noms affichés : « @pseudo TikTok (qui poste) », le code court FR/EN/ES/IT/DE dans les onglets.
 Version partagée (lanceur.py règle TIKTOK_STATS_COMPTES) : une liste modifiable dans comptes.json,
 le premier compte a l'identifiant « fr », les suivants c2, c3... (prévision des vues pour chacun)
 """
@@ -21,7 +22,7 @@ DEFAUT = [
     {"id": "fr", "nom": "@vocly.app", "court": "FR", "profil": "vocly-tiktok-chrome", "sortie": "stats-out"},
     {"id": "en", "nom": "@vocly.en", "court": "EN", "profil": "vocly-tiktok-chrome-en", "sortie": "stats-out-en"},
     {"id": "es", "nom": "@vocly.es3", "court": "ES", "profil": "vocly-tiktok-chrome-es", "sortie": "stats-out-es"},
-    {"id": "it", "nom": "Compte IT", "court": "IT", "profil": "vocly-tiktok-chrome-it", "sortie": "stats-out-it"},
+    {"id": "it", "nom": "@vocly.es", "court": "IT", "profil": "vocly-tiktok-chrome-it", "sortie": "stats-out-it"},
     {"id": "de", "nom": "Compte DE", "court": "DE", "profil": "vocly-tiktok-chrome-de", "sortie": "stats-out-de"},
 ]
 

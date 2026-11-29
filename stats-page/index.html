@@ -325,7 +325,7 @@ details.fold>summary small{font:14px var(--sans);color:var(--muted);margin-left:
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark" aria-hidden="true">▶</span><strong>Stats TikTok</strong></div>
-  <div class="seg" id="accSeg" role="group" aria-label="Compte TikTok"><button type="button" data-a="fr" aria-pressed="true" title="ton compte">FR</button><button type="button" data-a="en" aria-pressed="false" title="@vocly.en">EN</button></div>
+  <div class="seg" id="accSeg" role="group" aria-label="Compte TikTok"><button type="button" data-a="fr" aria-pressed="true" title="@vocly.app">FR</button><button type="button" data-a="en" aria-pressed="false" title="@vocly.en">EN</button></div>
   <button class="icon-btn" id="addAccBtn" type="button" title="Ajouter un compte TikTok" aria-label="Ajouter un compte TikTok" hidden>＋</button>
   <button class="btn btn-primary" id="refreshBtn" type="button">↻ <span class="upd-label">Mettre à jour</span></button>
   <details class="menu" id="menu">
@@ -611,7 +611,7 @@ function splitList(el, rows, colorVar = '--s1') {
 
 // ------------------------------------------------------------ état
 let D = null, ACC = 'fr', focusId = null, sortKey = 'poste_le', PRED = null, predReq = 0;
-let COMPTES = [{ id: 'fr', nom: 'ton compte', court: 'FR' }, { id: 'en', nom: '@vocly.en', court: 'EN' }], AJOUT = false;
+let COMPTES = [{ id: 'fr', nom: '@vocly.app', court: 'FR' }, { id: 'en', nom: '@vocly.en', court: 'EN' }], AJOUT = false;
 try { const a = localStorage.getItem('stats-account'); if (a) ACC = a; } catch (e) {}
 const accName = id => (COMPTES.find(c => c.id === id) || {}).nom || id;
 const SRC = { 'For You': 'Pour toi', 'Personal Profile': 'Profil', 'Search': 'Recherche', 'Follow': 'Abonnements', 'Direct Message': 'Messages', 'Sound': 'Son', 'Others': 'Autres' };
