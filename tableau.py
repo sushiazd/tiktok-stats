@@ -1,7 +1,8 @@
 """Vue d'ensemble de Stats TikTok : vues par jour des comptes, installs PostHog, planning des carrousels.
 
 - Vues par jour : série « vues » du compte dans chaque relevé (TikTok la donne avec un jour de retard :
-  j-k = date du relevé - k - 1, vérifié sur les relevés du 17 au 23 novembre). Les jours que TikTok
+  j-k = date UTC du relevé - k - 1, vérifié sur les relevés du 17 au 29 novembre ; la série bascule à
+  minuit UTC et la case j-0 reste vide jusque vers 17 h à Paris). Les jours que TikTok
   n'a pas encore donnés sont estimés avec les vues heure par heure des posts récents (marqués « estimé »).
 - Installs : installs-posthog.json. Avec une clé PostHog (posthog-cle.txt), installs_auto.py le relit tout seul
   toutes les 10 min ; sans clé, Claude le remplit à la main.
@@ -66,7 +67,10 @@ def _lire_compte(acc: str) -> dict:
     for p in runs:
         d = _json(p / "tout.json", {})
         try:
-            at = dt.datetime.fromisoformat(d["at"]).date()
+            # TikTok décale sa série « vues » à minuit UTC (1 h du matin à Paris), pas à minuit à Paris :
+            # un relevé de 00:54 le 29 (= 23:54 UTC le 28) a encore la série du 28. Avec la date de Paris,
+            # les vues du 27 tombaient sur le 28 (27 et 28 identiques sur tous les comptes, 29 nov).
+            at = dt.datetime.fromisoformat(d["at"]).astimezone(dt.timezone.utc).date()
         except Exception:
             continue
         for x in (d.get("compte") or {}).get("days", []):

@@ -313,16 +313,32 @@ def post_links(st: Studio) -> list[str]:
 
 def list_posts(st: Studio, want: int | None) -> list[str]:
     counts: list[int] = []
+    # Ids lus aussi dans la liste que charge Studio (item_list) : un post publié SANS description n'a pas de lien
+    # dans le tableau (le lien, c'est la description), il était donc ignoré (IT 02 du 27/11, 17:20).
+    api_ids: list[str] = []
+
+    def on_list(r):
+        if "/creator/manage/item_list/" not in r.url:
+            return
+        try:
+            for it in r.json().get("item_list") or []:
+                i = str(it.get("item_id") or "")
+                if re.fullmatch(r"\d{17,}", i) and i not in api_ids:
+                    api_ids.append(i)
+        except Exception:
+            pass
+
+    st.page.on("response", on_list)
 
     def ready():  # la liste s'affiche d'un bloc : prête quand elle existe et ne bouge plus depuis 0,2 s
-        counts.append(len(set(post_links(st))))
+        counts.append(len(set(post_links(st)) | set(api_ids)))
         return len(counts) >= 3 and counts[-1] > 0 and counts[-1] == counts[-3]
 
     st.goto(f"{STUDIO}/content", settle=10, ready=ready)
     ids: list[str] = []
     stable = 0
     while True:
-        new = post_links(st)
+        new = post_links(st) + api_ids
         before = len(ids)
         for i in new:
             if i not in ids:
