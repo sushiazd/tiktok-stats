@@ -478,7 +478,7 @@ details.fold>summary small{font:14px var(--sans);color:var(--muted);margin-left:
         </div>
         <div class="dash-ctl">
           <button type="button" class="btn" id="planRefresh" title="Relit les dossiers de carrousels et le planning, sans relever TikTok">↻ Actualiser</button>
-          <button type="button" class="btn" id="blipAuto" hidden title="Les carrousels prévus aujourd'hui et demain partent tout seuls par Blip, dès qu'ils sont fabriqués, sur l'appareil Blip nommé « … - FR », « - EN », « - ES » ou « - IT »">📱 Envoi auto</button>
+          <button type="button" class="btn" id="blipAuto" hidden title="Les carrousels prévus aujourd'hui et demain partent tout seuls par Blip, dès qu'ils sont fabriqués, sur l'appareil Blip nommé « … - FR », « - EN », « - ES », « - IT » ou « - DE »">📱 Envoi auto</button>
           <button type="button" class="btn" id="hoursBtn" aria-expanded="false">Horaires</button>
           <button type="button" class="btn btn-primary" id="fillBtn">Proposer un planning</button>
         </div>
@@ -1163,8 +1163,8 @@ $('gSpan').querySelectorAll('button').forEach(b => b.onclick = () => { gSpan = +
 const carOf = cle => (PL?.carrousels || []).find(c => c.cle === cle);
 const thumb = c => c && c.etat !== 'a_fabriquer' ? `/api/couverture?c=${encodeURIComponent(c.cle)}&v=${encodeURIComponent(c.cree || '')}` : null;
 const toeicWarn = c => c && c.toeic && c.compte !== 'fr';
-const carLabel = c => c ? (c.compte === 'fr' ? `J${c.num}` : `${PREFIX[c.compte] || ''} ${['es', 'it'].includes(c.compte) ? String(c.num).padStart(2, '0') : c.num}`) : '?';
-const PREFIX = { fr: 'J', en: 'EN', es: 'ES', it: 'IT' };
+const carLabel = c => c ? (c.compte === 'fr' ? `J${c.num}` : `${PREFIX[c.compte] || ''} ${['es', 'it', 'de'].includes(c.compte) ? String(c.num).padStart(2, '0') : c.num}`) : '?';
+const PREFIX = { fr: 'J', en: 'EN', es: 'ES', it: 'IT', de: 'DE' };
 const slotTime = (d, h) => new Date(d + 'T' + h);
 function postsOf(acc, d) { return (PL?.posts || []).filter(p => p.compte === acc && (p.poste_le || '').slice(0, 10) === d).sort((a, b) => a.poste_le.localeCompare(b.poste_le)); }
 // heures des créneaux d'un compte ce jour-là : ses horaires habituels + les heures où un carrousel est placé
@@ -1435,8 +1435,8 @@ $('fillBtn').onclick = async () => {
     }
     cands.forEach((c, i) => { if (free[i]) add.push({ date: free[i][0], heure: free[i][1], compte: acc, carrousel: c.cle }); });
   });
-  if (!add.length) { toast(skipped ? `Rien à placer (${skipped} carrousel TOEIC laissé de côté sur EN/ES/IT)` : 'Rien à placer : tout est déjà prévu'); return; }
-  if (await planPost({ action: 'remplir', plan: add })) toast(`${add.length} carrousel${add.length > 1 ? 's placés' : ' placé'}${skipped ? ` · ${skipped} TOEIC laissé${skipped > 1 ? 's' : ''} de côté sur EN/ES/IT` : ''}`, 5000);
+  if (!add.length) { toast(skipped ? `Rien à placer (${skipped} carrousel TOEIC laissé de côté sur EN/ES/IT/DE)` : 'Rien à placer : tout est déjà prévu'); return; }
+  if (await planPost({ action: 'remplir', plan: add })) toast(`${add.length} carrousel${add.length > 1 ? 's placés' : ' placé'}${skipped ? ` · ${skipped} TOEIC laissé${skipped > 1 ? 's' : ''} de côté sur EN/ES/IT/DE` : ''}`, 5000);
 };
 
 // horaires des créneaux de chaque compte

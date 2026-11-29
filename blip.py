@@ -29,7 +29,7 @@ RACINE = HERE.parent
 ETAT = HERE / "blip-envois.json"  # {"auto": bool, "envois": {cle: {"le", "fichiers", "vers", "auto"}}}
 _lock = threading.Lock()
 STABLE_S = 120  # un dossier encore en cours de rendu par Antigravity ne part pas
-AUTO_COMPTES = ("fr", "en", "es", "it")  # chaque compte va sur l'appareil Blip nommé « … - FR / - EN / - ES / - IT »
+AUTO_COMPTES = ("fr", "en", "es", "it", "de")  # chaque compte va sur l'appareil Blip nommé « … - FR / - EN / - ES / - IT »
 
 
 def _exe() -> Path | None:
@@ -73,7 +73,9 @@ def appareil(acc: str) -> dict | None:
         if x["nom"].strip().upper().endswith(suf):
             return x
     a = {**APPAREILS, **(etat().get("appareils") or {})}.get(acc)
-    return a if a and a.get("peerId") else iphone()
+    if a and a.get("peerId"):
+        return a
+    return iphone() if acc in ("fr", "en", "es", "it") else None  # DE : jamais sur l'iPhone FR par défaut
 
 
 def iphone() -> dict | None:
@@ -119,7 +121,7 @@ def regler_auto(on: bool):
 
 def dossier(cle: str) -> Path | None:
     """Le dossier du carrousel, seulement s'il est rendu (au moins une slide PNG)."""
-    if not re.fullmatch(r"(fr|en|es|it)/carrousel-\d+", cle or ""):
+    if not re.fullmatch(r"(fr|en|es|it|de)/carrousel-\d+", cle or ""):
         return None
     d = (RACINE / cle).resolve()
     if RACINE.resolve() not in d.parents or not d.is_dir() or not any(d.glob("*.png")):
@@ -163,7 +165,7 @@ def _quand(cle: str) -> str:
 def nom_envoi(cle: str) -> str:
     """Nom du dossier reçu sur le téléphone : « FR 78 - mar 24 nov 19h30 », « ES 04 » s'il n'est pas au planning."""
     acc, n = cle.split("/")[0], cle.rsplit("-", 1)[-1]
-    num = n.zfill(2) if acc in ("es", "it") else str(int(n))
+    num = n.zfill(2) if acc in ("es", "it", "de") else str(int(n))
     q = _quand(cle)
     return f"{acc.upper()} {num}" + (f" - {q}" if q else "")
 
@@ -181,6 +183,8 @@ def envoyer(cle: str, auto: bool = False) -> dict:
     exe, dest = _exe(), appareil(cle.split("/")[0])
     if not exe:
         return {"error": "Blip n'est pas installé sur ce PC."}
+    if not dest and cle.startswith("de/"):
+        return {"error": "Aucun appareil Blip nommé « … - DE » : renomme le téléphone du pote allemand dans Blip."}
     if not dest:
         return {"error": "Aucun iPhone connu dans Blip : envoie une fois un fichier à la main avec Blip."}
     d, fs = dossier(cle), fichiers(cle)
